@@ -1,0 +1,82 @@
+{
+  "seed": 1,
+  "frames": 32,
+  "k": 25,
+  "probe_song": 274,
+  "warm_song": 265,
+  "target": 2006,
+  "exact_reads": {
+    "D": {
+      "count": 48,
+      "cold": 49,
+      "shared": 49,
+      "full": 196
+    },
+    "Dp": {
+      "count": 23,
+      "cold": 24,
+      "shared": 18,
+      "full": 196
+    }
+  },
+  "eps_trace": 1.0,
+  "delta": 1e-06,
+  "avg_padding": 371,
+  "results": [
+    {
+      "setup": "answer noise only: the noisy answer",
+      "claimed_eps": 0.5,
+      "read_diff": "",
+      "trials_per_db": 4000,
+      "eps_lower": 0.35831989966026223,
+      "event": "score <= 26.54401219794792, more likely under Dp",
+      "rate_common": 0.526,
+      "rate_rare": 0.331,
+      "n_test": 2000
+    },
+    {
+      "setup": "answer noise only: the read count (no padding)",
+      "claimed_eps": null,
+      "read_diff": "25",
+      "trials_per_db": 4000,
+      "eps_lower": 6.29465735696706,
+      "event": "score <= 24, more likely under Dp",
+      "rate_common": 1.0,
+      "rate_rare": 0.0,
+      "n_test": 2000
+    },
+    {
+      "setup": "full table scan: the read count",
+      "claimed_eps": 0.0,
+      "read_diff": "0",
+      "trials_per_db": 4000,
+      "eps_lower": 0.0,
+      "event": "score >= 196, more likely under D",
+      "rate_common": 1.0,
+      "rate_rare": 1.0,
+      "n_test": 2000
+    },
+    {
+      "setup": "padded reads, cold cache per query",
+      "claimed_eps": 1.0,
+      "read_diff": "25",
+      "trials_per_db": 100000,
+      "eps_lower": 0.9654715067846764,
+      "event": "score >= 420, more likely under D",
+      "rate_common": 0.50948,
+      "rate_rare": 0.18888,
+      "n_test": 50000
+    },
+    {
+      "setup": "padded reads, shared cache (after warm-up)",
+      "claimed_eps": 1.0,
+      "read_diff": "31",
+      "trials_per_db": 100000,
+      "eps_lower": 1.211530729072242,
+      "event": "score >= 422, more likely under D",
+      "rate_common": 0.4702,
+      "rate_rare": 0.13566,
+      "n_test": 50000
+    }
+  ]
+}

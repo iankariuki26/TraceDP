@@ -1,8 +1,10 @@
-"""microdb · part 1 — the disk & file layer. REFERENCE IMPLEMENTATION.
+"""microdb - the disk and file layer.
 
-Shipped with Lab 6 so every lower layer behaves identically. Do not edit.
+This engine grew out of UVA's Advanced Databases for Data Science, where I
+learned to build a database from the storage layer up. This file is the
+course's storage layer, kept as provided.
 
-Byte-layout spec (the contract every later lab depends on):
+Byte-layout spec (the contract every other layer depends on):
 
     int     4 bytes, little-endian, signed          struct format '<i'
     bytes   4-byte length prefix (an int, as above), then the raw bytes

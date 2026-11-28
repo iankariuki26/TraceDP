@@ -1,0 +1,61 @@
+seed,probe_song,target,query,scan_D,reads_D,reads_in_place,reads_reload,true_count_D,true_count_Dp
+1,292,52,sum,Bitmap Heap Scan + Bitmap Index Scan,19,18,18,18,17
+1,292,52,count,Index Only Scan,3,3,3,18,17
+1,292,52,count_stale,Index Only Scan,19,18,18,18,17
+1,281,74,sum,Bitmap Heap Scan + Bitmap Index Scan,23,23,23,22,21
+1,281,74,count,Index Only Scan,3,3,3,22,21
+1,281,74,count_stale,Index Only Scan,23,23,23,22,21
+1,297,51,sum,Bitmap Heap Scan + Bitmap Index Scan,23,22,22,21,20
+1,297,51,count,Index Only Scan,3,3,3,21,20
+1,297,51,count_stale,Index Only Scan,23,22,22,21,20
+1,279,50,sum,Bitmap Heap Scan + Bitmap Index Scan,26,25,25,24,23
+1,279,50,count,Index Only Scan,3,3,3,24,23
+1,279,50,count_stale,Index Only Scan,26,25,25,24,23
+1,285,28,sum,Bitmap Heap Scan + Bitmap Index Scan,25,24,24,23,22
+1,285,28,count,Index Only Scan,3,3,3,23,22
+1,285,28,count_stale,Index Only Scan,25,24,24,23,22
+1,231,28,sum,Bitmap Heap Scan + Bitmap Index Scan,25,24,23,23,22
+1,231,28,count,Index Only Scan,3,3,3,23,22
+1,231,28,count_stale,Index Only Scan,25,24,23,23,22
+1,274,28,sum,Bitmap Heap Scan + Bitmap Index Scan,25,24,24,23,22
+1,274,28,count,Index Only Scan,3,3,3,23,22
+1,274,28,count_stale,Index Only Scan,25,24,24,23,22
+1,283,99,sum,Bitmap Heap Scan + Bitmap Index Scan,24,23,23,23,22
+1,283,99,count,Index Only Scan,3,3,3,23,22
+1,283,99,count_stale,Index Only Scan,24,23,23,23,22
+1,272,7,sum,Bitmap Heap Scan + Bitmap Index Scan,23,23,24,24,23
+1,272,7,count,Index Only Scan,3,3,3,24,23
+1,272,7,count_stale,Index Only Scan,23,23,24,24,23
+1,245,107,sum,Bitmap Heap Scan + Bitmap Index Scan,25,24,24,24,23
+1,245,107,count,Index Only Scan,3,3,3,24,23
+1,245,107,count_stale,Index Only Scan,25,24,24,24,23
+1,246,68,sum,Bitmap Heap Scan + Bitmap Index Scan,24,23,23,24,23
+1,246,68,count,Index Only Scan,3,3,3,24,23
+1,246,68,count_stale,Index Only Scan,24,23,23,24,23
+1,267,240,sum,Bitmap Heap Scan + Bitmap Index Scan,27,26,27,26,25
+1,267,240,count,Index Only Scan,3,3,3,26,25
+1,267,240,count_stale,Index Only Scan,27,26,27,26,25
+1,241,48,sum,Bitmap Heap Scan + Bitmap Index Scan,26,25,24,25,24
+1,241,48,count,Index Only Scan,3,3,3,25,24
+1,241,48,count_stale,Index Only Scan,26,25,24,25,24
+1,295,199,sum,Bitmap Heap Scan + Bitmap Index Scan,27,26,26,26,25
+1,295,199,count,Index Only Scan,3,3,3,26,25
+1,295,199,count_stale,Index Only Scan,27,26,26,26,25
+1,236,4,sum,Bitmap Heap Scan + Bitmap Index Scan,26,25,24,25,24
+1,236,4,count,Index Only Scan,3,3,3,25,24
+1,236,4,count_stale,Index Only Scan,26,25,24,25,24
+1,286,125,sum,Bitmap Heap Scan + Bitmap Index Scan,26,25,25,26,25
+1,286,125,count,Index Only Scan,3,3,3,26,25
+1,286,125,count_stale,Index Only Scan,26,25,25,26,25
+1,298,77,sum,Bitmap Heap Scan + Bitmap Index Scan,28,27,27,26,25
+1,298,77,count,Index Only Scan,3,3,3,26,25
+1,298,77,count_stale,Index Only Scan,28,27,27,26,25
+1,263,267,sum,Bitmap Heap Scan + Bitmap Index Scan,27,26,26,26,25
+1,263,267,count,Index Only Scan,3,3,3,26,25
+1,263,267,count_stale,Index Only Scan,27,26,26,26,25
+1,239,47,sum,Bitmap Heap Scan + Bitmap Index Scan,28,27,27,26,25
+1,239,47,count,Index Only Scan,3,3,3,26,25
+1,239,47,count_stale,Index Only Scan,28,27,27,26,25
+1,288,43,sum,Bitmap Heap Scan + Bitmap Index Scan,27,27,27,27,26
+1,288,43,count,Index Only Scan,3,3,3,27,26
+1,288,43,count_stale,Index Only Scan,27,27,27,27,26

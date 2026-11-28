@@ -1,0 +1,83 @@
+{
+  "seed": 1,
+  "frames": 32,
+  "k": 25,
+  "rows": 200025,
+  "probe_song": 1151,
+  "warm_song": 789,
+  "target": 8018,
+  "exact_reads": {
+    "D": {
+      "count": 42,
+      "cold": 43,
+      "shared": 43,
+      "full": 782
+    },
+    "Dp": {
+      "count": 17,
+      "cold": 18,
+      "shared": 14,
+      "full": 782
+    }
+  },
+  "eps_trace": 1.0,
+  "delta": 1e-06,
+  "avg_padding": 371,
+  "results": [
+    {
+      "setup": "answer noise only: the noisy answer",
+      "claimed_eps": 0.5,
+      "read_diff": "",
+      "trials_per_db": 4000,
+      "eps_lower": 0.2858893622089349,
+      "event": "score >= 44.57996123828976, more likely under D",
+      "rate_common": 0.448,
+      "rate_rare": 0.2995,
+      "n_test": 2000
+    },
+    {
+      "setup": "answer noise only: the read count (no padding)",
+      "claimed_eps": null,
+      "read_diff": "25",
+      "trials_per_db": 4000,
+      "eps_lower": 6.294657356967056,
+      "event": "score <= 18, more likely under Dp",
+      "rate_common": 1.0,
+      "rate_rare": 0.0,
+      "n_test": 2000
+    },
+    {
+      "setup": "full table scan: the read count",
+      "claimed_eps": 0.0,
+      "read_diff": "0",
+      "trials_per_db": 4000,
+      "eps_lower": 0.0,
+      "event": "score >= 782, more likely under D",
+      "rate_common": 1.0,
+      "rate_rare": 1.0,
+      "n_test": 2000
+    },
+    {
+      "setup": "padded reads, cold cache per query",
+      "claimed_eps": 1.0,
+      "read_diff": "25",
+      "trials_per_db": 100000,
+      "eps_lower": 0.958821141732956,
+      "event": "score <= 388, more likely under Dp",
+      "rate_common": 0.48648,
+      "rate_rare": 0.1814,
+      "n_test": 50000
+    },
+    {
+      "setup": "padded reads, shared cache (after warm-up)",
+      "claimed_eps": 1.0,
+      "read_diff": "29",
+      "trials_per_db": 100000,
+      "eps_lower": 1.1378514890477929,
+      "event": "score <= 384, more likely under Dp",
+      "rate_common": 0.49384,
+      "rate_rare": 0.15368,
+      "n_test": 50000
+    }
+  ]
+}

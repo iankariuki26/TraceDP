@@ -1,0 +1,14 @@
+__pycache__/
+.venv/
+README.md
+
+# Python bytecode
+*.pyc
+
+# macOS and editor files
+.DS_Store
+.vscode/
+
+# local HTML preview of the README
+README.html
+README_files/

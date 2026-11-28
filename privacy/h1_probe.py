@@ -85,3 +85,10 @@ for song, target, nA, nB, rA, rB in results:
         total += 1
 print(f"membership accuracy from noisy answer only (eps={eps}): {acc_out/total:.3f}")
 print(f"membership accuracy from page-read count:              {acc_trace/total:.3f}")
+
+# keep the numbers for privacy/make_figures.py
+import json, os
+os.makedirs(os.path.join(sys.argv[1], "results"), exist_ok=True)
+with open(os.path.join(sys.argv[1], "results", "h1_probe.json"), "w") as f:
+    json.dump({"targets": len(results), "reads_differ": diff, "eps_answer": eps, "trials_per_target": T,
+               "accuracy_noisy_answer": acc_out / total, "accuracy_read_count": acc_trace / total}, f, indent=2)

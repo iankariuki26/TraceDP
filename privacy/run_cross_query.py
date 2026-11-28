@@ -58,6 +58,8 @@ def main():
     rng = random.Random(args.seed)
     os.makedirs(args.out, exist_ok=True)
     tag = f"seed{args.seed}_{args.removal}" + ("_canary" if args.canary else "")
+    if (args.users, args.songs, args.plays) != (2000, 300, 25):     # non-default table
+        tag += f"_u{args.users}_s{args.songs}_k{args.plays}"
     csv_path = os.path.join(args.out, f"cross_query_{tag}.csv")
     out_rows = []
     t0 = time.time()
@@ -84,8 +86,10 @@ def main():
             others = [s for s in sorted(per_song) if s not in played]
             pick = random.Random(args.seed * 1000 + i)          # repeatable per target
             warmups = sorted(s for s in played if s != probe) + pick.sample(others, min(args.other_warmups, len(others)))
+            tree_D = tree_Dp = None
             for frames in args.frames:
-                eD, eDp = Engine(d_dir, frames), Engine(dp_dir, frames)
+                eD, eDp = Engine(d_dir, frames, tree_D), Engine(dp_dir, frames, tree_Dp)
+                tree_D, tree_Dp = eD.tree, eDp.tree          # build each index once
                 eD.cold(); cold_D = eD.count(probe, plain, rng).observed_reads
                 eDp.cold(); cold_Dp = eDp.count(probe, plain, rng).observed_reads
                 for w in warmups:
@@ -113,7 +117,8 @@ def main():
         wr.writerows(out_rows)
 
     summary = {"seed": args.seed, "removal": args.removal, "k": args.plays, "targets": len(targets),
-               "rows": len(rows), "canary": args.canary, "by_frames": {}}
+               "rows": len(rows), "canary": args.canary, "users": args.users, "songs": args.songs,
+               "by_frames": {}}
     print(f"\nk (per-user cap) = {args.plays}.  diff = probe reads on D minus probe reads on D'")
     print(f"{'frames':>6} {'pairs':>6} {'max|cold diff|':>15} {'max|shared diff|':>17} {'shared > cold':>14} {'shared > k':>11}")
     for frames in args.frames:

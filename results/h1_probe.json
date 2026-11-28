@@ -1,0 +1,8 @@
+{
+  "targets": 20,
+  "reads_differ": 18,
+  "eps_answer": 0.5,
+  "trials_per_target": 2000,
+  "accuracy_noisy_answer": 0.611275,
+  "accuracy_read_count": 0.899825
+}

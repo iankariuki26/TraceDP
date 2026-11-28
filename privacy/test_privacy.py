@@ -55,6 +55,14 @@ def main():
     pads = [dp.padding(5, 1.0, 1e-6, rng) for _ in range(20000)]
     check("padding is never negative and never above 2*shift", min(pads) >= 0 and max(pads) <= 2 * shift)
     check("padding averages the shift", abs(sum(pads) / len(pads) - shift) < 0.5, f"shift={shift}")
+    from privacy.check_padding import claim_holds, pad_pmf, exact_eps
+    for kk, ee, dd in ((25, 1.0, 1e-6), (5, 1.0, 1e-6), (25, 0.5, 1e-3)):
+        ok, worst, need = claim_holds(kk, ee, dd)
+        check(f"exact: padding is (eps={ee}, delta={dd:g})-DP for every difference up to k={kk}",
+              ok, f"needs delta={need:.2e} at d={worst}")
+    over = exact_eps(pad_pmf(25, 1.0, 1e-6), 31, 1e-6)
+    check("exact: a 31-page difference under k=25 padding gives eps 1.24, above the claim",
+          abs(over - 1.24) < 0.005, f"eps={over:.3f}")
 
     print("engine (seed 1, same data as the H1 probe)")
     rows = make_rows(1)

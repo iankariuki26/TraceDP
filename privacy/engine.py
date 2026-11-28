@@ -52,13 +52,14 @@ class Observation:
 
 
 class Engine:
-    def __init__(self, db_dir: str, frames: int = 64):
+    def __init__(self, db_dir: str, frames: int = 64, tree=None):
         self.fm = CountingFileManager(db_dir, BLOCK_SIZE)
         self.layout = layout()
         # Build the index with a separate pool so it leaves no pages in the
-        # cache that the experiments use.
-        self.tree = build_index(BufferManager(self.fm, 64), self.fm, TABLE,
-                                self.layout, "song_id")
+        # cache that the experiments use. Pass `tree` to reuse an index already
+        # built for the same database (it lives in memory, so sharing is safe).
+        self.tree = tree if tree is not None else build_index(
+            BufferManager(self.fm, 64), self.fm, TABLE, self.layout, "song_id")
         self.bm = BufferManager(self.fm, frames)
         self.n_blocks = self.fm.length(TABLE + ".tbl")
         self._scratch = Page(BLOCK_SIZE)

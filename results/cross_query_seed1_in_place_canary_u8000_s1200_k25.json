@@ -1,0 +1,112 @@
+{
+  "seed": 1,
+  "removal": "in_place",
+  "k": 25,
+  "targets": 20,
+  "rows": 200025,
+  "canary": true,
+  "users": 8000,
+  "songs": 1200,
+  "by_frames": {
+    "16": {
+      "pairs": 1000,
+      "max_cold_diff": 25,
+      "max_shared_diff": 26,
+      "pairs_shared_gt_cold": 37,
+      "pairs_shared_gt_k": 14,
+      "shared_diff_histogram": {
+        "21": 46,
+        "22": 53,
+        "23": 201,
+        "24": 332,
+        "25": 354,
+        "26": 14
+      }
+    },
+    "32": {
+      "pairs": 1000,
+      "max_cold_diff": 25,
+      "max_shared_diff": 29,
+      "pairs_shared_gt_cold": 290,
+      "pairs_shared_gt_k": 120,
+      "shared_diff_histogram": {
+        "20": 3,
+        "21": 45,
+        "22": 65,
+        "23": 158,
+        "24": 283,
+        "25": 326,
+        "26": 93,
+        "27": 24,
+        "28": 2,
+        "29": 1
+      }
+    },
+    "64": {
+      "pairs": 1000,
+      "max_cold_diff": 25,
+      "max_shared_diff": 27,
+      "pairs_shared_gt_cold": 36,
+      "pairs_shared_gt_k": 14,
+      "shared_diff_histogram": {
+        "17": 1,
+        "18": 7,
+        "19": 19,
+        "20": 41,
+        "21": 99,
+        "22": 196,
+        "23": 251,
+        "24": 247,
+        "25": 125,
+        "26": 12,
+        "27": 2
+      }
+    },
+    "128": {
+      "pairs": 1000,
+      "max_cold_diff": 25,
+      "max_shared_diff": 27,
+      "pairs_shared_gt_cold": 3,
+      "pairs_shared_gt_k": 3,
+      "shared_diff_histogram": {
+        "16": 5,
+        "17": 13,
+        "18": 22,
+        "19": 41,
+        "20": 71,
+        "21": 129,
+        "22": 216,
+        "23": 223,
+        "24": 195,
+        "25": 82,
+        "26": 2,
+        "27": 1
+      }
+    },
+    "256": {
+      "pairs": 1000,
+      "max_cold_diff": 25,
+      "max_shared_diff": 25,
+      "pairs_shared_gt_cold": 0,
+      "pairs_shared_gt_k": 0,
+      "shared_diff_histogram": {
+        "10": 2,
+        "11": 2,
+        "12": 3,
+        "13": 8,
+        "14": 5,
+        "15": 9,
+        "16": 16,
+        "17": 20,
+        "18": 34,
+        "19": 57,
+        "20": 67,
+        "21": 125,
+        "22": 182,
+        "23": 208,
+        "24": 187,
+        "25": 75
+      }
+    }
+  }
+}

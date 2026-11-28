@@ -5,6 +5,8 @@
   "targets": 20,
   "rows": 50000,
   "canary": false,
+  "users": 2000,
+  "songs": 300,
   "by_frames": {
     "16": {
       "pairs": 842,

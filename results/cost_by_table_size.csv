@@ -1,0 +1,6 @@
+rows,pages,full_scan_reads,index_reads_rare,index_reads_median_song,index_reads_top_song,avg_padding,padded_rare,padded_median_song,padded_rare_vs_full_scan
+50000,196,196,23.8,50,196,371,394.8,421,2.014
+100000,391,391,19.4,48,391,371,390.4,419,0.999
+200000,782,782,15.4,43,782,371,386.4,414,0.494
+500000,1954,1954,12.8,40,1954,371,383.8,411,0.196
+1000000,3907,3907,10.2,37,3907,371,381.1,408,0.098

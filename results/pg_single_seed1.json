@@ -1,0 +1,42 @@
+{
+  "seed": 1,
+  "targets": 20,
+  "rows": 50000,
+  "pages": 271,
+  "buffers": 16384,
+  "server": {
+    "server_version": "18.7 (Debian 18.7-1.pgdg13+5)",
+    "block_size": "8192",
+    "autovacuum": "off",
+    "fsync": "off",
+    "io_method": "worker",
+    "effective_io_concurrency": "16",
+    "max_connections": "10"
+  },
+  "by_query": {
+    "sum": {
+      "scans": [
+        "Bitmap Heap Scan + Bitmap Index Scan"
+      ],
+      "differ_in_place": 17,
+      "differ_reload": 17,
+      "max_abs_diff_in_place": 1
+    },
+    "count": {
+      "scans": [
+        "Index Only Scan"
+      ],
+      "differ_in_place": 0,
+      "differ_reload": 0,
+      "max_abs_diff_in_place": 0
+    },
+    "count_stale": {
+      "scans": [
+        "Index Only Scan"
+      ],
+      "differ_in_place": 17,
+      "differ_reload": 17,
+      "max_abs_diff_in_place": 1
+    }
+  }
+}

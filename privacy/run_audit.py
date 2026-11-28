@@ -49,7 +49,8 @@ def main():
     args = ap.parse_args()
     k = args.plays
 
-    src = os.path.join(args.out, f"cross_query_seed{args.seed}_in_place_canary.csv")
+    size = "" if (args.users, args.songs, k) == (2000, 300, 25) else f"_u{args.users}_s{args.songs}_k{k}"
+    src = os.path.join(args.out, f"cross_query_seed{args.seed}_in_place_canary{size}.csv")
     rows_csv = [r for r in csv.DictReader(open(src)) if int(r["frames"]) == args.frames]
     worst = max(rows_csv, key=lambda r: abs(int(r["probe_D"]) - int(r["probe_Dp"])))
     probe, target, warm = int(worst["probe_song"]), int(worst["target"]), int(worst["warm_song"])
@@ -109,8 +110,8 @@ def main():
         claim = "none" if claimed is None else f"{claimed:g}"
         print(f"{name:48s} {claim:>11} {diff:>9} {r['eps_lower']:>30.3f}")
         results.append(dict(setup=name, claimed_eps=claimed, read_diff=diff, trials_per_db=trials, **r))
-    out = os.path.join(args.out, f"audit_seed{args.seed}_frames{args.frames}.json")
-    json.dump(dict(seed=args.seed, frames=args.frames, k=k, probe_song=probe, warm_song=warm,
+    out = os.path.join(args.out, f"audit_seed{args.seed}_frames{args.frames}{size}.json")
+    json.dump(dict(seed=args.seed, frames=args.frames, k=k, rows=len(rows), probe_song=probe, warm_song=warm,
                    target=target, exact_reads=m, eps_trace=args.eps_trace, delta=args.delta,
                    avg_padding=shift, results=results), open(out, "w"), indent=2)
     print(f"\nwrote {out}")
